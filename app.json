@@ -1,0 +1,344 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "com.localoptimist.simplisafe",
+  "version": "1.0.0",
+  "compatibility": ">=12.4.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "SimpliSafe"
+  },
+  "description": {
+    "en": "Arm, disarm and react to your alarm in real time"
+  },
+  "category": [
+    "security"
+  ],
+  "tags": {
+    "en": [
+      "simplisafe",
+      "alarm",
+      "security",
+      "home security",
+      "intrusion",
+      "burglar alarm"
+    ]
+  },
+  "brandColor": "#0E1D38",
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Local Optimist"
+  },
+  "contributors": {
+    "developers": [
+      {
+        "name": "Aaron Bach (simplisafe-python, the protocol this app ports)"
+      }
+    ]
+  },
+  "support": "mailto:REPLACE_WITH_SUPPORT_EMAIL",
+  "bugs": {
+    "url": "https://github.com/localoptimist/com.localoptimist.simplisafe/issues"
+  },
+  "source": "https://github.com/localoptimist/com.localoptimist.simplisafe",
+  "flow": {
+    "triggers": [
+      {
+        "id": "alarm_triggered",
+        "title": {
+          "en": "Alarm triggered"
+        },
+        "hint": {
+          "en": "SimpliSafe is sounding the alarm. Tokens say what kind of alarm and which sensor, when SimpliSafe reports it."
+        },
+        "tokens": [
+          {
+            "name": "alarm_type",
+            "type": "string",
+            "title": {
+              "en": "Alarm type"
+            },
+            "example": {
+              "en": "Entry"
+            }
+          },
+          {
+            "name": "sensor_name",
+            "type": "string",
+            "title": {
+              "en": "Sensor"
+            },
+            "example": {
+              "en": "Front Door"
+            }
+          },
+          {
+            "name": "sensor_type",
+            "type": "string",
+            "title": {
+              "en": "Sensor type"
+            },
+            "example": {
+              "en": "Entry sensor"
+            }
+          },
+          {
+            "name": "details",
+            "type": "string",
+            "title": {
+              "en": "Details"
+            },
+            "example": {
+              "en": "Entry Alarm triggered by Front Door"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=system"
+          }
+        ]
+      },
+      {
+        "id": "alarm_cleared",
+        "title": {
+          "en": "Alarm cleared"
+        },
+        "tokens": [
+          {
+            "name": "cleared_by",
+            "type": "string",
+            "title": {
+              "en": "Cleared by"
+            },
+            "example": {
+              "en": "Master PIN"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=system"
+          }
+        ]
+      },
+      {
+        "id": "state_changed",
+        "title": {
+          "en": "Alarm state changed"
+        },
+        "tokens": [
+          {
+            "name": "state",
+            "type": "string",
+            "title": {
+              "en": "State"
+            },
+            "example": {
+              "en": "Away"
+            }
+          },
+          {
+            "name": "changed_by",
+            "type": "string",
+            "title": {
+              "en": "Changed by"
+            },
+            "example": {
+              "en": "Keypad"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=system"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "state_is",
+        "title": {
+          "en": "Alarm state !{{is|is not}}"
+        },
+        "titleFormatted": {
+          "en": "Alarm state !{{is|is not}} [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=system"
+          },
+          {
+            "name": "state",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "off",
+                "title": {
+                  "en": "Off"
+                }
+              },
+              {
+                "id": "home",
+                "title": {
+                  "en": "Home"
+                }
+              },
+              {
+                "id": "away",
+                "title": {
+                  "en": "Away"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "set_state",
+        "title": {
+          "en": "Set alarm to"
+        },
+        "titleFormatted": {
+          "en": "Set alarm to [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=system"
+          },
+          {
+            "name": "state",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "off",
+                "title": {
+                  "en": "Off"
+                }
+              },
+              {
+                "id": "home",
+                "title": {
+                  "en": "Home"
+                }
+              },
+              {
+                "id": "away",
+                "title": {
+                  "en": "Away"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "SimpliSafe System"
+      },
+      "class": "homealarm",
+      "capabilities": [
+        "homealarm_state",
+        "alarm_generic"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/system/assets/images/small.png",
+        "large": "/drivers/system/assets/images/large.png",
+        "xlarge": "/drivers/system/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "login",
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "prev": "login",
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "capabilitiesOptions": {
+        "homealarm_state": {
+          "title": {
+            "en": "Alarm"
+          },
+          "values": [
+            {
+              "id": "disarmed",
+              "title": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "partially_armed",
+              "title": {
+                "en": "Home"
+              }
+            },
+            {
+              "id": "armed",
+              "title": {
+                "en": "Away"
+              }
+            }
+          ]
+        },
+        "alarm_generic": {
+          "title": {
+            "en": "Alarm triggered"
+          },
+          "insightsTitleTrue": {
+            "en": "Alarm triggered"
+          },
+          "insightsTitleFalse": {
+            "en": "Alarm cleared"
+          }
+        }
+      },
+      "repair": [
+        {
+          "id": "login"
+        }
+      ],
+      "id": "system"
+    }
+  ]
+}

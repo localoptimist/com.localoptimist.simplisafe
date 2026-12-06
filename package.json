@@ -1,0 +1,19 @@
+{
+  "name": "com.localoptimist.simplisafe",
+  "version": "1.0.0",
+  "private": true,
+  "main": "app.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "validate": "homey app validate"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "homey-apps-sdk-v3-types": "^1.8.4"
+  }
+}

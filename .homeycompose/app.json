@@ -1,0 +1,50 @@
+{
+  "id": "com.localoptimist.simplisafe",
+  "version": "1.0.0",
+  "compatibility": ">=12.4.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "SimpliSafe"
+  },
+  "description": {
+    "en": "Arm, disarm and react to your alarm in real time"
+  },
+  "category": [
+    "security"
+  ],
+  "tags": {
+    "en": [
+      "simplisafe",
+      "alarm",
+      "security",
+      "home security",
+      "intrusion",
+      "burglar alarm"
+    ]
+  },
+  "brandColor": "#0E1D38",
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Local Optimist"
+  },
+  "contributors": {
+    "developers": [
+      {
+        "name": "Aaron Bach (simplisafe-python, the protocol this app ports)"
+      }
+    ]
+  },
+  "support": "mailto:REPLACE_WITH_SUPPORT_EMAIL",
+  "bugs": {
+    "url": "https://github.com/localoptimist/com.localoptimist.simplisafe/issues"
+  },
+  "source": "https://github.com/localoptimist/com.localoptimist.simplisafe"
+}

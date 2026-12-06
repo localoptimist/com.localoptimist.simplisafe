@@ -1,0 +1,7 @@
+This app ports the SimpliSafe authentication, REST and websocket behaviour of
+simplisafe-python by Aaron Bach (MIT License, https://github.com/bachya/simplisafe-python)
+and follows the approach of Home Assistant's simplisafe integration
+(Apache License 2.0, https://github.com/home-assistant/core).
+
+Unofficial. Not affiliated with, endorsed by or supported by SimpliSafe, Inc.
+SimpliSafe is a trademark of SimpliSafe, Inc.

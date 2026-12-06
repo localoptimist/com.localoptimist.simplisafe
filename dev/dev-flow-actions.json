@@ -1,0 +1,38 @@
+{
+  "_comment": "Developer-only Flow actions. To use them: copy these objects into the actions array of drivers/system/driver.flow.compose.json, uncomment the registration in driver.js, and set DEBUG_SIMULATE=1 in env.json. Remove again before release.",
+  "actions": [
+    {
+      "id": "simulate_event",
+      "title": {
+        "en": "Simulate SimpliSafe event (developer)"
+      },
+      "titleFormatted": {
+        "en": "Simulate SimpliSafe event [[cid]] (developer)"
+      },
+      "hint": {
+        "en": "Developer testing only. Works when DEBUG_SIMULATE is set in env.json. Changes Homey only, never your real system. 1134 = entry alarm, 1406 = alarm canceled."
+      },
+      "args": [
+        {
+          "name": "cid",
+          "type": "number",
+          "min": 1000,
+          "max": 9999,
+          "step": 1,
+          "placeholder": {
+            "en": "1134"
+          }
+        }
+      ]
+    },
+    {
+      "id": "break_login",
+      "title": {
+        "en": "Break stored login (developer)"
+      },
+      "hint": {
+        "en": "Developer testing only. Works when DEBUG_SIMULATE is set in env.json. Replaces the saved SimpliSafe login with an invalid one so you can test the expired-login message and Repair."
+      }
+    }
+  ]
+}

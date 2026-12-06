@@ -1,0 +1,84 @@
+{
+  "name": {
+    "en": "SimpliSafe System"
+  },
+  "class": "homealarm",
+  "capabilities": [
+    "homealarm_state",
+    "alarm_generic"
+  ],
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "login",
+      "navigation": {
+        "next": "list_devices"
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "prev": "login",
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "capabilitiesOptions": {
+    "homealarm_state": {
+      "title": {
+        "en": "Alarm"
+      },
+      "values": [
+        {
+          "id": "disarmed",
+          "title": {
+            "en": "Off"
+          }
+        },
+        {
+          "id": "partially_armed",
+          "title": {
+            "en": "Home"
+          }
+        },
+        {
+          "id": "armed",
+          "title": {
+            "en": "Away"
+          }
+        }
+      ]
+    },
+    "alarm_generic": {
+      "title": {
+        "en": "Alarm triggered"
+      },
+      "insightsTitleTrue": {
+        "en": "Alarm triggered"
+      },
+      "insightsTitleFalse": {
+        "en": "Alarm cleared"
+      }
+    }
+  },
+  "repair": [
+    {
+      "id": "login"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+<style>
+  .ss-steps { padding-left: 1.2em; margin: 0 0 1em; }
+  .ss-steps li { margin-bottom: .6em; line-height: 1.35; }
+  .ss-code { font-family: ui-monospace, Menlo, monospace; font-size: .85em; word-break: break-all; }
+  .ss-link { width: 100%; font-size: .75em; font-family: ui-monospace, Menlo, monospace; }
+  .ss-row { display: flex; gap: .5em; margin: .5em 0 1em; }
+  .ss-row > * { flex: 1; }
+  .ss-error { color: #e5484d; margin-top: .8em; white-space: pre-wrap; }
+  .ss-note { opacity: .7; font-size: .85em; }
+</style>
+
+<header class="homey-header">
+  <h1 class="homey-title">Log in to SimpliSafe</h1>
+  <p class="homey-subtitle">SimpliSafe only allows its own app to log in, so there is one manual step: copying a code from your browser.</p>
+</header>
+
+<ol class="ss-steps">
+  <li>Use <b>Chrome</b> on a computer, in a normal (not private) window, with ad-blockers paused for simplisafe.com. Your SimpliSafe account needs two-step verification turned on.</li>
+  <li>Tap <b>Copy link</b> below (don't use Open, it may pick another browser).</li>
+  <li>In Chrome, open a new tab, open <b>Developer Tools</b> <span class="ss-note">(Mac: ⌥⌘I, Windows: F12)</span>, go to the <b>Network</b> tab and tick <b>Preserve log</b>. Then paste the link into that tab's address bar and log in, including the email or text-message check.</li>
+  <li>The page then stops on a blank or error page. That is expected. In the Network tab, type <span class="ss-code">code=</span> in the filter box and click the <span class="ss-code">callback?code=…</span> entry, or look in the <b>Console</b> tab for<br>
+    <span class="ss-code">Failed to launch 'com.simplisafe.mobile://…/callback?code=<b>XXXX</b>'</span></li>
+  <li>Copy that URL or line (or just the code after <span class="ss-code">code=</span>), paste it below and tap <b>Connect</b>. Codes expire after a few minutes.</li>
+</ol>
+<p class="ss-note"><b>"Enable cookies to log in"?</b> Tap "Get a new link". In Chrome, log in at webapp.simplisafe.com first, then repeat step 3 with the new link in a fresh tab. Each link can only be used once.</p>
+
+<textarea id="link" class="homey-form-input ss-link" rows="3" readonly></textarea>
+<div class="ss-row">
+  <button id="copy" class="homey-button-secondary-shadow">Copy link</button>
+  <button id="open" class="homey-button-secondary-shadow">Open link</button>
+  <button id="fresh" class="homey-button-secondary-shadow">Get a new link</button>
+</div>
+
+<div class="homey-form-group">
+  <label class="homey-form-label" for="code">Authorization code</label>
+  <input id="code" class="homey-form-input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"
+         placeholder="Paste the code or the whole com.simplisafe.mobile line">
+</div>
+<button id="connect" class="homey-button-primary-full">Connect</button>
+<div id="error" class="ss-error"></div>
+
+<script type="text/javascript">
+  (function () {
+    var linkEl = document.getElementById('link');
+    var codeEl = document.getElementById('code');
+    var errorEl = document.getElementById('error');
+    var connectEl = document.getElementById('connect');
+
+    function showError(err) {
+      errorEl.textContent = err ? (err.message || String(err)) : '';
+    }
+
+    function loadLink(fresh) {
+      showError();
+      Homey.emit('get_login_link', { fresh: !!fresh })
+        .then(function (url) { linkEl.value = url; })
+        .catch(showError);
+    }
+
+    document.getElementById('copy').addEventListener('click', function () {
+      linkEl.select();
+      var done = function () { document.getElementById('copy').textContent = 'Copied'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(linkEl.value).then(done, function () { document.execCommand('copy'); done(); });
+      } else {
+        document.execCommand('copy'); done();
+      }
+    });
+
+    document.getElementById('open').addEventListener('click', function () {
+      if (linkEl.value) Homey.openURL(linkEl.value);
+    });
+
+    document.getElementById('fresh').addEventListener('click', function () {
+      loadLink(true);
+      document.getElementById('copy').textContent = 'Copy link';
+    });
+
+    connectEl.addEventListener('click', function () {
+      showError();
+      connectEl.disabled = true;
+      connectEl.classList.add('is-loading');
+      Homey.emit('submit_code', { code: codeEl.value })
+        .then(function (result) {
+          codeEl.value = '';
+          if (result && result.repair) {
+            Homey.done();
+          } else if (result && result.updated) {
+            errorEl.style.color = '#30a46c';
+            errorEl.textContent = 'Login updated for the system you already added. It is available again. Closing…';
+            setTimeout(function () { Homey.done(); }, 3000);
+          } else {
+            Homey.showView('list_devices');
+          }
+        })
+        .catch(function (err) {
+          showError(err);
+        })
+        .finally(function () {
+          connectEl.disabled = false;
+          connectEl.classList.remove('is-loading');
+        });
+    });
+
+    loadLink(false);
+  })();
+</script>

@@ -1,0 +1,175 @@
+{
+  "triggers": [
+    {
+      "id": "alarm_triggered",
+      "title": {
+        "en": "Alarm triggered"
+      },
+      "hint": {
+        "en": "SimpliSafe is sounding the alarm. Tokens say what kind of alarm and which sensor, when SimpliSafe reports it."
+      },
+      "tokens": [
+        {
+          "name": "alarm_type",
+          "type": "string",
+          "title": {
+            "en": "Alarm type"
+          },
+          "example": {
+            "en": "Entry"
+          }
+        },
+        {
+          "name": "sensor_name",
+          "type": "string",
+          "title": {
+            "en": "Sensor"
+          },
+          "example": {
+            "en": "Front Door"
+          }
+        },
+        {
+          "name": "sensor_type",
+          "type": "string",
+          "title": {
+            "en": "Sensor type"
+          },
+          "example": {
+            "en": "Entry sensor"
+          }
+        },
+        {
+          "name": "details",
+          "type": "string",
+          "title": {
+            "en": "Details"
+          },
+          "example": {
+            "en": "Entry Alarm triggered by Front Door"
+          }
+        }
+      ]
+    },
+    {
+      "id": "alarm_cleared",
+      "title": {
+        "en": "Alarm cleared"
+      },
+      "tokens": [
+        {
+          "name": "cleared_by",
+          "type": "string",
+          "title": {
+            "en": "Cleared by"
+          },
+          "example": {
+            "en": "Master PIN"
+          }
+        }
+      ]
+    },
+    {
+      "id": "state_changed",
+      "title": {
+        "en": "Alarm state changed"
+      },
+      "tokens": [
+        {
+          "name": "state",
+          "type": "string",
+          "title": {
+            "en": "State"
+          },
+          "example": {
+            "en": "Away"
+          }
+        },
+        {
+          "name": "changed_by",
+          "type": "string",
+          "title": {
+            "en": "Changed by"
+          },
+          "example": {
+            "en": "Keypad"
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "state_is",
+      "title": {
+        "en": "Alarm state !{{is|is not}}"
+      },
+      "titleFormatted": {
+        "en": "Alarm state !{{is|is not}} [[state]]"
+      },
+      "args": [
+        {
+          "name": "state",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "home",
+              "title": {
+                "en": "Home"
+              }
+            },
+            {
+              "id": "away",
+              "title": {
+                "en": "Away"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "set_state",
+      "title": {
+        "en": "Set alarm to"
+      },
+      "titleFormatted": {
+        "en": "Set alarm to [[state]]"
+      },
+      "args": [
+        {
+          "name": "state",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "home",
+              "title": {
+                "en": "Home"
+              }
+            },
+            {
+              "id": "away",
+              "title": {
+                "en": "Away"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "pair": {
+    "code_rejected": "SimpliSafe rejected that code. A code works once, expires after a few minutes, and only matches the latest link from this screen. Tap \"Get a new link\", log in again and paste the new code.",
+    "login_failed": "Could not log in to SimpliSafe: __reason__. Please try again.",
+    "no_systems": "Logged in, but this SimpliSafe account has no active system with a base station.",
+    "login_first": "Log in to SimpliSafe first."
+  },
+  "device": {
+    "login_expired": "SimpliSafe login expired. Log in again: choose Repair in this device's settings (mobile app), or use Add device → SimpliSafe.",
+    "cloud_unreachable": "Can't reach SimpliSafe right now. Retrying automatically.",
+    "no_remote_control": "Your SimpliSafe plan doesn't allow arming or disarming from apps.",
+    "set_state_failed": "SimpliSafe didn't change the alarm: __reason__"
+  },
+  "repair": {
+    "wrong_account": "That's a different SimpliSafe account. Log in with the account this system belongs to.",
+    "system_missing": "Logged in, but this system isn't on that SimpliSafe account."
+  }
+}

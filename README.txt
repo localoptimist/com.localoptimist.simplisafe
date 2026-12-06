@@ -1,0 +1,3 @@
+Control your SimpliSafe alarm from Homey. Switch between Off, Home and Away from the Homey app or your Flows, and react within seconds when the system is armed, disarmed or triggered. The Alarm triggered Flow card tells you what kind of alarm it is and which sensor set it off, so you can turn on lights, send notifications or start any other automation.
+
+Adding your system takes one manual step: you log in to SimpliSafe in a browser and copy a short code into Homey. The pairing screen walks you through it. Two-step verification must be turned on in your SimpliSafe account. This is an unofficial app made by an independent developer. It is not affiliated with, endorsed by or supported by SimpliSafe, Inc. SimpliSafe is a trademark of SimpliSafe, Inc.
