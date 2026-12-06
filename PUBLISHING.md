@@ -14,10 +14,7 @@ Still needed (owner):
 - [x] `author`: Local Optimist, with the public support email
 - [x] `support`: mailto link to the same email
 - [x] `source` / `bugs`: point to github.com/localoptimist/com.localoptimist.simplisafe
-- [ ] Photos for the store images. Guidelines reject "a single icon on a plain background":
-      - App images (250x175, 500x350, 1000x700): a lifestyle-style photo of a SimpliSafe system in a home
-      - Driver images (75x75, 500x500, 1000x1000): the base station or keypad on a **white** background
-      Use your own photos, not SimpliSafe marketing images.
+- [x] Store images: original vector illustrations (evening home scene with the app on a phone; generic hub and keypad on white). Athom may still ask for real product photos.
 - [ ] Optional but recommended: ask Aaron Bach (bachya) whether he's OK with the port being credited (guideline 2.1.2)
 - [ ] Optional: create a Homey Community topic and set `homeyCommunityTopicId`
 
