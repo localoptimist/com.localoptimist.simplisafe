@@ -145,7 +145,7 @@ dev/dev-flow-actions.json         developer-only Flow cards (Simulate event, Bre
 - One client and one websocket per device. If two devices ever share an account, refresh races
   are possible; treat that as a later problem.
 - `InvalidCredentialsError` anywhere → stop polling and the socket, then
-  `setUnavailable('SimpliSafe login expired. Open the device settings, choose Repair and sign in again.')`.
+  `setUnavailable(…)` with the `device.login_expired` text (points to Repair in the mobile app or Add device).
   Network errors do **not** make the device unavailable; retry quietly (use `setWarning` after
   repeated failures and `unsetWarning` on recovery).
 - Repair is **only in the Homey mobile app** (device → gear → bottom). The web app has none, so

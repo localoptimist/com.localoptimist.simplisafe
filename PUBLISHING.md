@@ -11,9 +11,9 @@ Done in the repo:
 - [x] No developer Flow cards, no parentheses in Flow titles, no `homey:manager:api` permission
 
 Still needed (owner):
-- [ ] `author.name` / `author.email`: the name shown in the store (currently "Local Optimist", no email)
-- [ ] `support`: a mailto: or https:// link (currently a placeholder)
-- [ ] `source` / `bugs`: fill in once the GitHub repo exists, or remove both if the repo stays private
+- [x] `author`: Local Optimist, with the public support email
+- [x] `support`: mailto link to the same email
+- [x] `source` / `bugs`: point to github.com/localoptimist/com.localoptimist.simplisafe
 - [ ] Photos for the store images. Guidelines reject "a single icon on a plain background":
       - App images (250x175, 500x350, 1000x700): a lifestyle-style photo of a SimpliSafe system in a home
       - Driver images (75x75, 500x500, 1000x1000): the base station or keypad on a **white** background

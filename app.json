@@ -34,7 +34,8 @@
     "xlarge": "/assets/images/xlarge.png"
   },
   "author": {
-    "name": "Local Optimist"
+    "name": "Local Optimist",
+    "email": "hellolocaloptimist@gmail.com"
   },
   "contributors": {
     "developers": [
@@ -43,7 +44,7 @@
       }
     ]
   },
-  "support": "mailto:REPLACE_WITH_SUPPORT_EMAIL",
+  "support": "mailto:hellolocaloptimist@gmail.com",
   "bugs": {
     "url": "https://github.com/localoptimist/com.localoptimist.simplisafe/issues"
   },
